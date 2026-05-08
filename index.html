@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'DM Sans', sans-serif; color: #1f2937; background: #f8fafc; padding: 24px; }
+.wrap { max-width: 820px; margin: 0 auto; }
+
+.header { text-align: center; margin-bottom: 36px; }
+.header h1 { font-family: 'Playfair Display', serif; font-size: 30px; font-weight: 800; color: #0f172a; line-height: 1.2; display: inline-block; background: #fef9c3; border: 3px solid #eab308; padding: 14px 32px; border-radius: 12px; }
+.header p { font-size: 14px; color: #64748b; max-width: 540px; margin: 14px auto 0; line-height: 1.7; }
+
+.counter { text-align: center; margin-bottom: 28px; font-size: 13px; color: #94a3b8; }
+.counter span { font-weight: 700; color: #7c3aed; }
+
+.cards { display: flex; flex-direction: column; gap: 14px; }
+
+.card { border-radius: 14px; overflow: hidden; box-shadow: 0 1px 4px rgba(0,0,0,0.06); transition: box-shadow 0.3s; cursor: pointer; }
+.card:hover { box-shadow: 0 4px 16px rgba(0,0,0,0.1); }
+
+.card-myth { display: flex; align-items: center; gap: 14px; padding: 18px 22px; background: white; position: relative; }
+.card-myth .num { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; color: #e2e8f0; flex-shrink: 0; width: 36px; text-align: center; }
+.card-myth .badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 10px; background: #fee2e2; color: #991b1b; flex-shrink: 0; }
+.card-myth .text { flex: 1; font-size: 15px; font-weight: 600; color: #1e293b; line-height: 1.4; }
+.card-myth .arrow { font-size: 18px; color: #94a3b8; transition: transform 0.3s; flex-shrink: 0; }
+.card.open .card-myth .arrow { transform: rotate(180deg); }
+.card.open .card-myth { border-bottom: 1px solid #f1f5f9; }
+
+.card-reality { display: none; padding: 0 22px 0 72px; background: white; }
+.card.open .card-reality { display: block; }
+
+.reality-content { padding: 18px 0; }
+.reality-badge { display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; padding: 3px 10px; border-radius: 10px; background: #dcfce7; color: #166534; margin-bottom: 10px; }
+.reality-text { font-size: 14px; color: #374151; line-height: 1.7; }
+.reality-text strong { color: #0f172a; }
+.reality-source { font-size: 11px; color: #94a3b8; margin-top: 10px; font-style: italic; }
+.reality-action { margin-top: 12px; padding: 10px 14px; background: #f0fdf4; border-radius: 8px; border-left: 3px solid #22c55e; font-size: 13px; color: #166534; line-height: 1.5; }
+.reality-action strong { color: #15803d; }
+
+.footer-note { margin-top: 32px; text-align: center; padding: 18px; background: #ede9fe; border-radius: 12px; }
+.footer-note p { font-size: 13px; color: #5b21b6; line-height: 1.6; }
+.footer-note .phone { font-family: 'Playfair Display', serif; font-size: 28px; font-weight: 800; color: #7c3aed; margin: 8px 0; }
+.footer-note .phone-label { font-size: 12px; color: #7c3aed; font-weight: 600; }
+
+.source-footer { margin-top: 20px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="header">
+    <h1>Mitos y Realidades<br>sobre el Suicidio</h1>
+    <p>Las falsas creencias sobre el suicidio perpetúan el silencio y el estigma. Conocer la realidad es el primer paso para prevenir el suicidio.</p>
+  </div>
+
+  <div class="counter">Pulsa en cada mito para descubrir la realidad — <span id="counter-num">0</span> de <span>8</span> descubiertos</div>
+
+  <div class="cards" id="cards"></div>
+
+  <div class="source-footer">
+    Contenido basado en evidencia científica de la OMS, la OPS, el Plan de Acción para la Prevención del Suicidio en España 2025-2027 (Ministerio de Sanidad) y la literatura especializada en este enorme problema social y de salud pública.<br>
+    Esta información es educativa y no sustituye la atención profesional.
+  </div>
+</div>
+
+<script>
+const MYTHS = [
+  {
+    myth: "Hablar del suicidio incita al suicidio",
+    reality: "Hablar abiertamente sobre el suicidio <strong>no aumenta el riesgo, sino que lo reduce</strong>. El silencio y el tabú son los verdaderos obstáculos para la prevención. Preguntar directamente a una persona si está pensando en suicidarse le transmite que alguien se preocupa y le abre la puerta a pedir ayuda. Es más, la sensibilización social y la comunicación responsable son dos de las seis líneas estratégicas del Plan de Acción para la Prevención del Suicidio en España 2025-2027.",
+    action: "Qué hacer: Si sospechas que alguien está sufriendo, pregunta con empatía: «¿Estás pensando en hacerte daño?». Escuchar sin juzgar puede marcar la diferencia.",
+    source: "OMS, 2021. Vivir la vida: Guía de aplicación para la prevención del suicidio; Plan de Acción para la Prevención del Suicidio en España 2025-2027, Línea estratégica 2."
+  },
+  {
+    myth: "El que lo dice no lo hace, solo quiere llamar la atención",
+    reality: "La mayoría de las personas que fallecen por suicidio <strong>habían expresado previamente su intención</strong>, ya fuera de forma verbal, conductual o a través de señales indirectas. Estas expresiones no son una estrategia para «llamar la atención», sino señales de un sufrimiento real que requiere respuesta inmediata. Ignorar estas señales puede tener consecuencias irreversibles.",
+    action: "Qué hacer: Toma siempre en serio cualquier expresión relacionada con el suicidio, aunque te parezca una exageración. No minimices, no ridiculices, no ignores. Escucha y acompaña.",
+    source: "OPS/OMS, Campaña de prevención del suicidio; OMS, 2014. Prevención del suicidio: un imperativo global."
+  },
+  {
+    myth: "Hay que ser muy valiente o muy cobarde para suicidarse",
+    reality: "El suicidio <strong>no es un acto de cobardía ni de valentía</strong>. Es el resultado de un sufrimiento psicológico insoportable que estrecha la capacidad de ver alternativas. La persona no desea morir: desea dejar de sufrir. Calificarlo en términos morales añade estigma e impide que las personas en riesgo busquen ayuda. El Plan de Acción 2025-2027 subraya la necesidad de reducir el estigma como condición imprescindible para la prevención.",
+    action: "Qué hacer: Evita juicios de valor. Usa expresiones como «falleció por suicidio» en vez de «se suicidó» o «cometió suicidio». El lenguaje influye en cómo la sociedad entiende y aborda el problema.",
+    source: "OMS, 2023. Prevención del suicidio: un recurso para profesionales de los medios de comunicación; Plan de Acción 2025-2027, Línea estratégica 2."
+  },
+  {
+    myth: "Si lo ha intentado una vez, lo volverá a hacer",
+    reality: "Un intento previo es un factor de riesgo importante, pero <strong>no significa que la persona esté condenada a repetirlo</strong>. La crisis suicida es temporal y, con el apoyo adecuado, la mayoría de las personas no vuelven a intentarlo. Lo esencial es garantizar un seguimiento continuado tras la crisis. El Plan de Acción 2025-2027 dedica una línea estratégica específica al abordaje sanitario, incluyendo la mejora de la detección precoz y el seguimiento post-crisis.",
+    action: "Qué hacer: Si conoces a alguien que ha realizado un intento, el periodo posterior es de alto riesgo. Mantén el acompañamiento, ayúdale a acceder a atención profesional y no le dejes solo, aunque parezca estar mejor.",
+    source: "OMS, 2021. Vivir la vida; Plan de Acción 2025-2027, Línea estratégica 5: Abordaje sanitario."
+  },
+  {
+    myth: "Las personas que se suicidan tienen un trastorno de salud mental",
+    reality: "Aunque algunos trastornos de salud mental (como la depresión) son un factor de riesgo, <strong>no son una condición ni necesaria ni suficiente para el suicidio</strong>. El dolor emocional intenso, las crisis vitales (pérdida de empleo, rupturas, duelo, acoso), el aislamiento social y la desesperanza pueden llevar a una crisis suicida a personas sin patología previa. El Plan de Acción 2025-2027 identifica múltiples grupos vulnerables más allá de la enfermedad mental: personas mayores en soledad, adolescentes, personas LGTBIQ+, personas en exclusión social y personas con discapacidad.",
+    action: "Qué hacer: No asumas que alguien «está bien» solo porque no tiene un diagnóstico. Presta atención al sufrimiento emocional de las personas de tu entorno, especialmente en momentos de crisis vital.",
+    source: "OMS, 2021. Hoja informativa sobre suicidio; Plan de Acción 2025-2027, Línea estratégica 3: Prevención en situaciones de vulnerabilidad."
+  },
+  {
+    myth: "El suicidio es hereditario",
+    reality: "El suicidio <strong>no se hereda</strong>. Lo que puede existir es un «aprendizaje» del entorno, de los contextos vitales que nos rodean. Tener antecedentes familiares de suicidio es un factor de riesgo, no una condición decisiva. Los factores ambientales, sociales y el acceso a ayuda profesional tienen un peso determinante. El duelo tras un suicidio en el entorno sí aumenta la vulnerabilidad, por lo que el Plan de Acción 2025-2027 incluye la posvención como componente esencial: ofrecer apoyo especializado a familiares y allegados.",
+    action: "Qué hacer: Si has perdido a un ser querido por suicidio, busca apoyo especializado en posvención. Tener antecedentes familiares es un motivo para estar más atento, no para resignarse.",
+    source: "OMS, 2014. Prevención del suicidio: un imperativo global; Plan de Acción 2025-2027: componente de posvención."
+  },
+  {
+    myth: "El suicidio no se puede prevenir",
+    reality: "<strong>El suicidio es prevenible en la gran mayoría de los casos.</strong> La OMS ha demostrado que existen intervenciones eficaces basadas en la evidencia: restringir el acceso a medios letales, formar a los medios de comunicación, fomentar aptitudes socioemocionales en adolescentes y mejorar la detección y el seguimiento clínico. España ha dado un paso clave con la aprobación del primer Plan de Acción 2025-2027, que estructura estas intervenciones en seis líneas estratégicas y crea un Observatorio para la Prevención del Suicidio.",
+    action: "Qué hacer: Infórmate, fórmate y actúa. La prevención del suicidio no es solo responsabilidad de los profesionales sanitarios: es una tarea de toda la sociedad. Conocer las señales de alerta y saber cómo responder salva vidas.",
+    source: "OMS, 2021. Vivir la vida; Plan de Acción para la Prevención del Suicidio en España 2025-2027, Ministerio de Sanidad."
+  },
+  {
+    myth: "Solo los profesionales de la salud pueden prevenir el suicidio",
+    reality: "Los profesionales sanitarios son fundamentales, pero <strong>la prevención del suicidio es una responsabilidad compartida</strong>. Familiares, amigos, compañeros de trabajo, docentes, cuerpos de seguridad, medios de comunicación y la comunidad en su conjunto tienen un papel crucial. El Plan de Acción 2025-2027 integra la prevención en políticas educativas, laborales, comunitarias y penitenciarias. La línea 024, gratuita y confidencial, está disponible para cualquier persona, no solo para profesionales.",
+    action: "Qué hacer: Cualquier persona puede ser un eslabón clave en la cadena de prevención. Aprende a escuchar, a preguntar sin miedo y a derivar cuando sea necesario. Si necesitas orientación, llama al 024.",
+    source: "Plan de Acción 2025-2027, Línea estratégica 4: Prevención en todas las políticas; OMS, guía VIVIR LA VIDA."
+  }
+];
+
+let opened = new Set();
+
+function renderCards() {
+  const container = document.getElementById('cards');
+  let html = '';
+  MYTHS.forEach((m, i) => {
+    html += `
+    <div class="card" id="card-${i}" onclick="toggleCard(${i})">
+      <div class="card-myth">
+        <div class="num">${i + 1}</div>
+        <div class="badge">Mito</div>
+        <div class="text">"${m.myth}"</div>
+        <div class="arrow">▼</div>
+      </div>
+      <div class="card-reality">
+        <div class="reality-content">
+          <div class="reality-badge">Realidad</div>
+          <div class="reality-text">${m.reality}</div>
+          <div class="reality-action"><strong>→ </strong>${m.action}</div>
+          <div class="reality-source">Fuente: ${m.source}</div>
+        </div>
+      </div>
+    </div>`;
+  });
+  container.innerHTML = html;
+}
+
+function toggleCard(i) {
+  const card = document.getElementById('card-' + i);
+  const wasOpen = card.classList.contains('open');
+  
+  // Close all
+  document.querySelectorAll('.card').forEach(c => c.classList.remove('open'));
+  
+  // Toggle clicked
+  if (!wasOpen) {
+    card.classList.add('open');
+    opened.add(i);
+    // Smooth scroll to card
+    setTimeout(() => {
+      card.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 100);
+  }
+  
+  document.getElementById('counter-num').textContent = opened.size;
+}
+
+renderCards();
+</script>
+</body>
+</html>
